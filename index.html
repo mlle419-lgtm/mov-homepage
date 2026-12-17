@@ -308,7 +308,6 @@ const contact=()=>`<div class="wrap"><section class="ct">
     <label><span>현재 상황</span><textarea id="fp" name="p" class="sm" placeholder="예: 로고는 있고 패키지 리뉴얼이 필요해요"></textarea></label>
     <label><span>비고</span><textarea id="fm" name="m" class="sm" placeholder="그 밖에 전하고 싶은 내용을 적어주세요."></textarea></label>
     <div style="padding-top:24px"><button class="btn k" type="submit">문의 보내기</button></div>
-    <p class="note">시안 페이지라 문의는 실제로 전송되지 않습니다.</p>
     <div id="fo" aria-live="polite"></div>
   </form></div>
 </section></div>`;
@@ -334,12 +333,20 @@ app.addEventListener('click',e=>{
   document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
   document.getElementById('wg').innerHTML=groups();lay();
 });
-app.addEventListener('submit',e=>{
+app.addEventListener('submit',async e=>{
   e.preventDefault();
-  const o=document.getElementById('fo'),n=document.getElementById('fn').value.trim(),c=document.getElementById('fc').value.trim();
-  o.innerHTML='';const m=document.createElement('p');m.className='ok';
-  m.textContent=(!n||!c)?'담당자와 연락처를 입력해 주세요.':`${n}님, 문의 내용을 확인했어요. 실제 사이트에서는 이 내용이 무브로 전달됩니다.`;
-  o.append(m);
+  const f=e.target,o=document.getElementById('fo'),n=document.getElementById('fn').value.trim(),c=document.getElementById('fc').value.trim();
+  const say=t=>{o.innerHTML='';const m=document.createElement('p');m.className='ok';m.textContent=t;o.append(m)};
+  if(!n||!c){say('담당자와 연락처를 입력해 주세요.');return}
+  const v=id=>document.getElementById(id).value.trim();
+  const d={'개발 분야':[...f.querySelectorAll('input[name=k]:checked')].map(x=>x.value).join(', '),'회사명':v('fco'),'담당자':n,'연락처':c,'일정':v('fs'),'예산':v('fb'),'개발 범위':v('fr'),'현재 상황':v('fp'),'비고':v('fm'),'_subject':`[무브 홈페이지 문의] ${v('fco')||n}`};
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;say('보내는 중입니다…');
+  try{
+    const r=await fetch('https://formspree.io/f/mgayzddb',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)});
+    if(!r.ok)throw 0;
+    f.reset();say(`${n}님, 문의가 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.`);
+  }catch(_){say('전송에 실패했습니다. 잠시 후 다시 시도하시거나 메일로 문의해 주세요.')}
+  btn.disabled=false;
 });
 function lay(force){
   for(const g of document.querySelectorAll('.grid')){
