@@ -254,8 +254,7 @@ const groups=()=>`<div class="grid">${P.filter(p=>filt==='all'||p.tg.includes(fi
 const work=()=>{
   const cnt=k=>k==='all'?P.length:P.filter(p=>p.tg.includes(k)).length;
   return `<section class="sec"><div class="wrap">
-  <div class="sec-h"><div><h2>Work</h2><p>브랜드의 움직임을 만든 프로젝트</p></div></div>
-  <div class="chips" role="group" aria-label="Category">${Object.keys(CAT).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${k===filt}">${CAT[k]}<b>${cnt(k)}</b></button>`).join('')}</div>
+  <div class="sec-h"><div style="flex:1"><h2>Work</h2><div style="display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap"><p>브랜드의 움직임을 만든 프로젝트</p><div class="chips" role="group" aria-label="Category" style="margin:8px 0 0">${Object.keys(CAT).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${k===filt}">${CAT[k]}<b>${cnt(k)}</b></button>`).join('')}</div></div></div></div>
   <div id="wg">${groups()}</div>
 </div></section>`};
 
