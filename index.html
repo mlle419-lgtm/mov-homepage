@@ -105,6 +105,7 @@ footer p{margin:0 0 2px}
 .shots{display:grid;gap:20px}
 .srow{display:flex;gap:20px;align-items:flex-start}.srow img{min-width:0;border:1px solid var(--line)}
 @media(max-width:720px){.srow{flex-direction:column}.srow img{flex:none!important}}
+@media(min-width:721px){.shots.flush .srow:has(img+img){display:grid;grid-template-columns:calc(50% + 20px);grid-auto-flow:column;grid-auto-columns:1fr;align-items:stretch}.shots.flush .srow:has(img+img) img{width:100%}.shots.flush .srow:has(img+img) img+img{height:0;min-height:100%;object-fit:cover}}
 .story.one{grid-template-columns:minmax(0,1fr)}
 .dt-top.band{color:#fff;padding:clamp(36px,5vw,64px) clamp(24px,4vw,56px) 24px;margin-top:clamp(24px,3vw,40px)}.dt-top.band .back,.dt-top.band .sub,.dt-top.band .meta dt{color:rgba(255,255,255,.72)}.dt-top.band .meta{border-color:rgba(255,255,255,.25)}.dt-top.band .story h3{color:#ffd23f}.dt-top.band .story p{color:#fff}
 .shots.flush{gap:0}.shots.flush .srow{gap:0}.shots.flush img{border:0;border-radius:0;display:block}
