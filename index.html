@@ -46,7 +46,7 @@ h1,h2,h3{line-height:1.12;letter-spacing:-.025em;margin:0}
 .collage a{display:block;break-inside:avoid;margin-bottom:12px;border-radius:14px;overflow:hidden}
 .collage img{width:100%;transition:transform .4s}
 .collage a:hover img{transform:scale(1.03)}
-@media(min-width:821px){.hero .wrap{align-items:start}.hero .wrap>div:first-child{padding-block:40px;align-self:stretch;display:flex;flex-direction:column}.hero .wrap>div:first-child>.btns{margin-top:auto}.hero .wrap>div:first-child>h1:first-child{margin-top:-.27em}}
+@media(min-width:821px){.hero .wrap{align-items:start;align-content:center}.hero .wrap>div:first-child{padding-block:40px;align-self:stretch;display:flex;flex-direction:column}.hero .wrap>div:first-child>.btns{margin-top:auto}.hero .wrap>div:first-child>h1:first-child{margin-top:-.27em}}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:56px}.collage{height:420px}}
 /* sections */
 .sec{padding:clamp(56px,8vw,104px) 0}
@@ -263,8 +263,8 @@ const detail=p=>{
   const i=P.indexOf(p),pv=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];
   const rel=P.filter(x=>x!==p&&x.tg[0]===p.tg[0]).slice(0,4);
   return `<div class="wrap">
-  <div class="dt-top${p.bg?' band':''}"${p.bg?` style="background:${p.bg}"`:''}><a class="back" href="#work">← Total</a>
-    <h1>${esc(p.name)}</h1><p class="sub">${esc(p.t)}</p>
+  <div class="dt-top${p.bg?' band':''}"${p.bg?` style="background:${p.bg}"`:''}>
+    <h1>${esc(p.name)}</h1><div style="display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap"><p class="sub">${esc(p.t)}</p><a class="back" href="#work" style="min-height:0">← Total</a></div>
     <dl class="meta"><div><dt>Category</dt><dd>${p.tg.map(t=>CAT[t]).join(' · ')}</dd></div>${p.c?`<div><dt>Client</dt><dd>${esc(p.c)}</dd></div>`:''}${p.y?`<div><dt>Year</dt><dd>${p.y}</dd></div>`:''}<div><dt>Scope</dt><dd>${esc(p.f)}</dd></div>${p.pg?`<div><dt>Program</dt><dd>${esc(p.pg)}</dd></div>`:''}</dl>
     <div class="story${p.d?'':' one'}">${p.d?`<div><h3>Overview</h3><p>${esc(p.d)}</p></div>`:''}<div><h3>Concept</h3><p>${esc(p.k).replace(/\n/g,'<br>')}</p></div></div>
   </div>
