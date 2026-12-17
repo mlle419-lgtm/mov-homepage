@@ -285,11 +285,11 @@ const about=()=>{
   </div>
   <dl class="facts">
     <div><dt>Expertise</dt><dd>아이덴티티·시각·포장·산업디자인, 학술용역</dd></div>
-    <div><dt>Career</dt><dd>정부·기관 디자인 지원사업<br>기업, 중소기업, 소상공인</dd></div>
+    <div><dt>Career</dt><dd>정부·기관 디자인 지원사업, 기업, 중소기업, 소상공인 등</dd></div>
   </dl>
 </section>
 <section class="sec" style="padding-top:0">
-  <div class="sec-h"><div><h2>Track record</h2><p>여러 업종과 기업의 프로젝트를 각각의 환경에 맞춰 수행했습니다.</p><p style="font-size:11px;margin-top:2px">* 대표 개인 포트폴리오 포함</p></div></div>
+  <div class="sec-h"><div style="flex:1"><h2>Track record</h2><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><p>여러 업종과 기업의 프로젝트를 각각의 환경에 맞춰 수행했습니다.</p><p style="font-size:11px">* 대표 개인 포트폴리오 포함</p></div></div></div>
   <ul class="rec">${REC.map(r=>`<li><span class="y">${r[0]}</span><span>${esc(r[1])}</span><span class="o">${esc(r[2])}</span></li>`).join('')}</ul>
 </section></div>`};
 
